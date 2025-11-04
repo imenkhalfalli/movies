@@ -6,6 +6,11 @@ import Cards from './components/Cards';
 import ListeCards from './components/MovieListe';
 import { useState } from 'react';
 import MovieListe from './components/MovieListe';
+import { Route, Router, Routes } from 'react-router-dom';
+import About from './components/About';
+import Footer from './components/Footer';
+import Contact from './components/Contact';
+import Trailer from './components/Trailer';
 
 function App() {
   const [movies, setmovies] = useState([
@@ -123,7 +128,17 @@ function App() {
      
      <Navbarr movies={movies} setmovies={setmovies} settext={settext} setrate={setrate}/>
    
-     <MovieListe movies={movies} text={text} rate={rate}/>
+     
+    
+     <Routes>
+        <Route path="/" element={ <MovieListe movies={movies} text={text} rate={rate}/>} />
+        <Route path="/about" element={ <About/> } />
+        <Route path="/contact" element={ <Contact /> } />
+             <Route path="/trailer/:name" element={ <Trailer  movies={movies}/> } />
+
+      </Routes>
+
+    <Footer/>
     </div>
   );
 }

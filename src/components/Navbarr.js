@@ -3,17 +3,17 @@ import ReactStars from 'react-stars'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { Navbar, Container, Nav, Form, FormControl, Button } from 'react-bootstrap';
 import AddMovie from './AddMovie';
+import { Link } from 'react-router-dom';
 function Navbarr( {movies,setmovies,settext,setrate}) {
   return (
     <div><>
       <Navbar bg="dark" data-bs-theme="dark">
         <Container>
-          <Navbar.Brand href="#home">Navbar</Navbar.Brand>
+          <Navbar.Brand href="#home">Movie</Navbar.Brand>
           <Nav className="me-auto">
-            <Nav.Link href="#home">Home</Nav.Link>
-            <Nav.Link href="#features">Movie</Nav.Link>
-            <Nav.Link href="#pricing">Contact</Nav.Link>
-             <Nav.Link href="#pricing">About</Nav.Link>
+            <Nav.Link href="#movie"><Link to="/" style={{textDecoration:"none",color:"white"}}>Movie</Link></Nav.Link>
+            <Nav.Link href="#contact"><Link to="/contact" style={{textDecoration:"none",color:"white"}}>Contact</Link></Nav.Link>
+             <Nav.Link href="#about"><Link to="/about" style={{textDecoration:"none",color:"white"}}>About</Link></Nav.Link>
           </Nav>
            <ReactStars
   count={5}
